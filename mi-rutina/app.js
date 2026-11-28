@@ -350,7 +350,12 @@ async function start() {
     status('No se pudo abrir el almacenamiento. Abrí la app en Chrome fuera del modo incógnito.');
   }
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => status('No se pudo activar el modo sin conexión.'));
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      status('Nueva versión lista. Recargá la página para verla.');
+    });
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .then(registration => registration.update())
+      .catch(() => status('No se pudo comprobar la actualización o activar el modo sin conexión.'));
   }
 }
 
