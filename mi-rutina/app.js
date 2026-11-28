@@ -312,6 +312,11 @@ function attachHandlers() {
   };
 }
 
+function upgradeDefaultPlan(saved) {
+  if (JSON.stringify(saved.plan) !== JSON.stringify(window.planInicialAnterior)) return saved;
+  return { ...saved, plan: validate(window.planInicial) };
+}
+
 async function start() {
   try {
     db = await openDatabase();
@@ -319,6 +324,12 @@ async function start() {
     if (!state) {
       state = { plan: validate(window.planInicial), images: {}, weights: {}, done: {}, day: 'dia-1' };
       await write(state);
+    } else {
+      const next = upgradeDefaultPlan(state);
+      if (next !== state) {
+        await write(next);
+        state = next;
+      }
     }
     attachHandlers();
     render();
