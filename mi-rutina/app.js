@@ -313,8 +313,13 @@ function attachHandlers() {
 }
 
 function upgradeDefaultPlan(saved) {
-  if (JSON.stringify(saved.plan) !== JSON.stringify(window.planInicialAnterior)) return saved;
-  return { ...saved, plan: validate(window.planInicial) };
+  if (JSON.stringify(saved.plan) === JSON.stringify(window.planInicialAnterior)) {
+    return { ...saved, plan: validate(window.planInicial) };
+  }
+  if (saved.plan.nombre === 'Rutina Qivox') {
+    return { ...saved, plan: { ...saved.plan, nombre: window.planInicial.nombre } };
+  }
+  return saved;
 }
 
 async function start() {
