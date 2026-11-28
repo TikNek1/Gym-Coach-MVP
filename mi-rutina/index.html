@@ -7,9 +7,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
-<header><div class="wrap"><p>Mi Rutina</p><h1 id="title">Rutina Nico by GPT Gym Coach</h1></div></header>
+<header><div class="wrap"><div class="header-line"><p>Mi Rutina</p><p class="credit">by GPT Gym Coach</p></div><h1 id="title">Rutina Nico</h1></div></header>
 <main class="wrap">
-  <nav id="days" aria-label="Días"></nav>
+  <div class="plan-controls">
+    <nav id="days" aria-label="Días"></nav>
+    <label class="week">Sem <input id="week" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="—" aria-label="Número de semana" autocomplete="off"></label>
+  </div>
   <div class="progress"><strong id="count"></strong><progress id="bar" aria-label="Ejercicios realizados"></progress></div>
   <section id="cards" aria-label="Ejercicios"></section>
   <button id="reset">Reiniciar tildes del día</button>

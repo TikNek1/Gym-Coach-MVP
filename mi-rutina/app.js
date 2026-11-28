@@ -199,6 +199,7 @@ function card(day, item) {
 function render() {
   const day = dayNow();
   byId('title').textContent = state.plan.nombre;
+  byId('week').value = state.week ?? '';
   byId('days').replaceChildren(...state.plan.dias.map(option => {
     const button = element('button', option.nombre);
     button.setAttribute('aria-pressed', String(option.id === day.id));
@@ -226,7 +227,7 @@ function imported(data) {
       if (backup) weights[weightKey(item)] = initialWeight(item);
     }
   }
-  return { plan, images, weights, done: {}, day: backup ? plan.dias[0].id : dayNow().id };
+  return { plan, images, weights, done: {}, week: state.week ?? '', day: backup ? plan.dias[0].id : dayNow().id };
 }
 
 function backupPlan() {
@@ -251,6 +252,12 @@ function summary() {
 }
 
 function attachHandlers() {
+  byId('week').oninput = event => {
+    const input = event.target;
+    input.value = input.value.replace(/[^0-9]/g, '').slice(0, 3);
+    state.week = input.value;
+    void save();
+  };
   byId('reset').onclick = () => {
     const day = dayNow();
     day.ejercicios.forEach(item => { delete state.done[key(day.id, item.id)]; });
@@ -316,7 +323,7 @@ function upgradeDefaultPlan(saved) {
   if (JSON.stringify(saved.plan) === JSON.stringify(window.planInicialAnterior)) {
     return { ...saved, plan: validate(window.planInicial) };
   }
-  if (saved.plan.nombre === 'Rutina Qivox') {
+  if (['Rutina Qivox', 'Rutina Nico by GPT Gym Coach'].includes(saved.plan.nombre)) {
     return { ...saved, plan: { ...saved.plan, nombre: window.planInicial.nombre } };
   }
   return saved;

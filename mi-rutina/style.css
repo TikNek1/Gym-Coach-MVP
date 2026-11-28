@@ -5,7 +5,13 @@ body{margin:0}
 header{background:#17382e;color:white;padding:22px 0 25px}
 header p{margin:0 0 5px;color:#c7e6d4}
 h1{font-size:2rem;margin:0}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.header-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+header .credit{font-size:.8rem;text-align:right}
+.plan-controls{display:flex;align-items:flex-start;gap:8px;margin:18px 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.week{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:8px;border:1px solid #a6b9ab;border-radius:12px;background:white;color:#17382e;font-weight:650;white-space:nowrap}
+.week input{width:3ch;min-width:0;border:0;background:transparent;color:inherit;font:inherit;text-align:center;padding:0}
+@media(max-width:380px){nav{gap:5px}nav button{padding-inline:9px}.plan-controls{gap:5px}}
 button,summary{font:inherit;font-weight:650;min-height:48px;border:1px solid #a6b9ab;border-radius:12px;background:white;color:#17382e;padding:8px 14px;cursor:pointer}
 nav button[aria-pressed=true]{background:#17382e;border-color:#17382e;color:white}
 .progress{display:grid;gap:8px;margin-bottom:16px}
