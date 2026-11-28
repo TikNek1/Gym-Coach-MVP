@@ -154,7 +154,7 @@ function exerciseImage(item) {
 
 function card(day, item) {
   const article = element('article');
-  const head = element('div', '', 'head');
+  article.className = 'exercise';
   const reference = element('button', '', 'reference');
   const photo = exerciseImage(item);
   reference.setAttribute('aria-label', 'Cargar imagen para ' + item.nombre);
@@ -172,7 +172,8 @@ function card(day, item) {
   };
 
   const info = element('div', '', 'info');
-  info.append(element('h2', item.nombre), element('p', item.series + ' × ' + item.repeticiones));
+  const heading = element('div', '', 'exercise-heading');
+  info.append(heading, element('p', item.series + ' × ' + item.repeticiones, 'reps'));
   if (item.descansoSegundos !== null) info.append(element('p', 'Descanso ' + item.descansoSegundos + ' s'));
 
   const done = element('label', '', 'done');
@@ -186,11 +187,12 @@ function card(day, item) {
     void save();
   };
   done.append(checkbox);
-  head.append(reference, info, done);
+  heading.append(element('h2', item.nombre), done);
   const weights = element('div', '', 'weights');
   const sides = item.carga.registro === 'unico' ? [null] : ['izquierda', 'derecha'];
   weights.append(...sides.map(side => weightInput(item, side)));
-  article.append(head, element('p', item.descripcion, 'desc'), weights);
+  info.append(element('p', item.descripcion, 'desc'), weights);
+  article.append(reference, info);
   return article;
 }
 
