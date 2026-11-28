@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17382e">
+<title>Mi Rutina</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><p>Mi Rutina</p><h1 id="title">Rutina Qivox</h1></div></header>
+<main class="wrap">
+  <nav id="days" aria-label="Días"></nav>
+  <div class="progress"><strong id="count"></strong><progress id="bar" aria-label="Ejercicios realizados"></progress></div>
+  <section id="cards" aria-label="Ejercicios"></section>
+  <button id="reset">Reiniciar tildes del día</button>
+  <details><summary>Opciones del plan</summary>
+    <button id="import">Importar plan o respaldo</button>
+    <button id="copy">Copiar pesos</button>
+    <button id="backup">Descargar respaldo</button>
+    <input id="upload" type="file" accept=".json,application/json" hidden>
+    <input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <textarea id="manual" aria-label="Resumen de pesos" readonly hidden></textarea>
+  </details>
+  <p id="status" role="status"></p>
+</main>
+<script src="dia-1.js" defer></script>
+<script src="imagenes.js" defer></script>
+<script src="app.js" defer></script>
+</html>
