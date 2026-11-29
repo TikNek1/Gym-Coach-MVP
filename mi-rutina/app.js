@@ -329,6 +329,47 @@ function upgradeDefaultPlan(saved) {
   return saved;
 }
 
+async function setupOffline() {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    status(hadController ? 'Nueva versión lista. Recargá la página para verla.' : 'Modo sin conexión listo.');
+  });
+  let registration;
+  try {
+    registration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+  } catch (error) {
+    console.error('No se pudo registrar el modo sin conexión:', error);
+    status(navigator.serviceWorker.controller
+      ? 'No se pudo buscar una nueva versión. La versión guardada sigue disponible.'
+      : 'No se pudo activar el modo sin conexión. Revisá tu conexión y recargá la página.');
+    return;
+  }
+  const watchInstallation = () => {
+    const worker = registration.installing;
+    if (!worker) return;
+    const check = () => {
+      if (worker.state === 'redundant') {
+        console.error('Falló la instalación del modo sin conexión. Revisá los errores de sw.js.');
+        status(registration.active
+          ? 'No se pudo descargar la nueva versión. Se conserva la anterior.'
+          : 'No se pudo descargar la app para usar sin conexión. Recargá para reintentar.');
+      }
+    };
+    worker.addEventListener('statechange', check);
+    check();
+  };
+  registration.addEventListener('updatefound', watchInstallation);
+  watchInstallation();
+  // register() already checks the script; avoid a second request during installation.
+  if (!registration.active || registration.installing || !navigator.onLine) return;
+  try {
+    await registration.update();
+  } catch (error) {
+    console.warn('No se pudo comprobar la actualización; se conserva el modo sin conexión:', error);
+  }
+}
+
 async function start() {
   try {
     db = await openDatabase();
@@ -349,14 +390,7 @@ async function start() {
   } catch {
     status('No se pudo abrir el almacenamiento. Abrí la app en Chrome fuera del modo incógnito.');
   }
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      status('Nueva versión lista. Recargá la página para verla.');
-    });
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-      .then(registration => registration.update())
-      .catch(() => status('No se pudo comprobar la actualización o activar el modo sin conexión.'));
-  }
+  await setupOffline();
 }
 
 void start();

@@ -1,4 +1,4 @@
-const cacheName = 'mi-rutina-v8';
+const cacheName = 'mi-rutina-v9';
 const files = ['./', './index.html', './app.js', './dia-1.js', './imagenes.js', './style.css', './manifest.webmanifest', './nico-icon-192.png', './nico-icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));
